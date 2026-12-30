@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Fuboru Counter (Supabase)</title>
+<title>FUBORU MAHABARATA</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Cg%20fill%3D%22%231689D4%22%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%280%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%2845%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%2890%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%28135%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%28180%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%28225%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%28270%2032%2032%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate%28315%2032%2032%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23102D50%22%20stroke%3D%22%231689D4%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M32%209C35%2018%2048%2026%2046%2039C45%2044%2040%2045%2032%2045C24%2045%2019%2044%2018%2039C16%2026%2029%2018%2032%209Z%22%20fill%3D%22none%22%20stroke%3D%22%23D6A84B%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M32%2039V20M32%2033L25%2027M32%2029L39%2023%22%20stroke%3D%22%2316B6AD%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3Cg%20fill%3D%22%2316B6AD%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2219%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2227%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2223%22%20r%3D%222.5%22/%3E%3C/g%3E%3Cpath%20d%3D%22M22%2051V44l7%204v-4l7%204v-6h6v9Z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -14,25 +14,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --orange:       #F97316;
-  --orange-dark:  #EA580C;
-  --orange-light: #FFF7ED;
-  --orange-dim:   rgba(249,115,22,0.10);
-  --green:        #22C55E;
-  --green-dim:    rgba(34,197,94,0.10);
-  --red:          #EF4444;
-  --yellow:       #EAB308;
-  --blue:         #3B82F6;
+  --orange:       #1689D4;
+  --orange-dark:  #1272B3;
+  --orange-light: #F0F7FC;
+  --orange-dim:   rgba(22,137,212,0.10);
+  --green:        #0FA58A;
+  --green-dim:    rgba(15,165,138,0.10);
+  --red:          #D35460;
+  --yellow:       #D6952F;
+  --blue:         #1689D4;
 
-  --bg:      #F4F4F5;
+  --bg:      #F0F7FC;
   --bg2:     #FFFFFF;
   --bg3:     #F8F8F9;
   --bg4:     #EFEFEF;
   --border:  rgba(0,0,0,0.07);
   --border2: rgba(0,0,0,0.12);
 
-  --text:    #111827;
-  --text2:   #6B7280;
+  --text:    #102D50;
+  --text2:   #64748B;
   --text3:   #9CA3AF;
 
   --sidebar-w:         240px;
@@ -113,7 +113,7 @@ body.sidebar-collapsed .nav-item:hover::after {
   display: flex; align-items: center; justify-content: center;
   font-family: 'Inter', sans-serif; font-weight: 800;
   font-size: 18px; color: white;
-  box-shadow: 0 3px 12px rgba(249,115,22,0.30);
+  box-shadow: 0 3px 12px rgba(22,137,212,0.30);
   flex-shrink: 0;
 }
 .sidebar-brand .brand-info h2 {
@@ -199,7 +199,7 @@ body.sidebar-collapsed .nav-item:hover::after {
   transition: color 0.15s, background 0.15s;
   display: flex; align-items: center;
 }
-.logout-btn:hover { color: var(--red); background: rgba(239,68,68,0.1); }
+.logout-btn:hover { color: var(--red); background: rgba(211,84,96,0.1); }
 
 /* ══════════════════════════════
    MAIN CONTENT
@@ -306,7 +306,7 @@ body.sidebar-collapsed .nav-item:hover::after {
 .btn-primary {
   background: var(--orange);
   color: white;
-  box-shadow: 0 2px 8px rgba(249,115,22,0.25);
+  box-shadow: 0 2px 8px rgba(22,137,212,0.25);
 }
 .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
 .btn-secondary {
@@ -315,8 +315,8 @@ body.sidebar-collapsed .nav-item:hover::after {
   border: 1px solid var(--border);
 }
 .btn-secondary:hover { background: var(--bg3); color: var(--text); }
-.btn-danger { background: rgba(239,68,68,0.10); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
-.btn-danger:hover { background: rgba(239,68,68,0.18); }
+.btn-danger { background: rgba(211,84,96,0.10); color: var(--red); border: 1px solid rgba(211,84,96,0.2); }
+.btn-danger:hover { background: rgba(211,84,96,0.18); }
 .btn-sm { padding: 5px 10px; font-size: 12px; }
 .btn-icon { padding: 7px; border-radius: 8px; }
 
@@ -367,12 +367,12 @@ tbody td .name { color: var(--text); font-weight: 500; }
   border-radius: 50%;
   background: currentColor;
 }
-.badge-green  { background: rgba(34,197,94,0.12);   color: #16A34A; }
-.badge-red    { background: rgba(239,68,68,0.10);    color: #DC2626; }
-.badge-orange { background: rgba(249,115,22,0.10);   color: var(--orange); }
+.badge-green  { background: rgba(15,165,138,0.12);   color: #16A34A; }
+.badge-red    { background: rgba(211,84,96,0.10);    color: #DC2626; }
+.badge-orange { background: rgba(22,137,212,0.10);   color: var(--orange); }
 .badge-gray   { background: rgba(156,163,175,0.12);  color: var(--text3); }
 .badge-blue   { background: rgba(59,130,246,0.10);   color: var(--blue); }
-.badge-complete { background: rgba(34,197,94,0.12); color: #16A34A; border: 1px solid rgba(34,197,94,0.25); }
+.badge-complete { background: rgba(15,165,138,0.12); color: #16A34A; border: 1px solid rgba(15,165,138,0.25); }
 
 /* ══════════════════════════════
    PROGRESS BAR
@@ -451,7 +451,7 @@ tbody td .name { color: var(--text); font-weight: 500; }
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(249,115,22,0.10);
+  box-shadow: 0 0 0 3px rgba(22,137,212,0.10);
 }
 .form-group input::placeholder,
 .form-group textarea::placeholder { color: var(--text3); }
@@ -531,8 +531,8 @@ tbody td .name { color: var(--text); font-weight: 500; }
     .machine-info span { color: var(--text2); }
     .live-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(34,197,94,0.12);
-      border: 1px solid rgba(34,197,94,0.25);
+      background: rgba(15,165,138,0.12);
+      border: 1px solid rgba(15,165,138,0.25);
       color: var(--green); padding: 3px 8px;
       border-radius: 20px; font-size: 11px; font-weight: 600;
     }
@@ -596,21 +596,21 @@ tbody td .name { color: var(--text); font-weight: 500; }
     .filter-bar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:flex-end; }
     .filter-bar .form-group { margin:0; flex:1; min-width:130px; }
     .btn-xlsx { background:#16A34A!important; color:#fff!important; }
-    .btn-pdf  { background:#EF4444!important; color:#fff!important; }
-    .badge-complete { background:rgba(34,197,94,0.12)!important; color:#16A34A!important; border:1px solid rgba(34,197,94,0.25)!important; }
+    .btn-pdf  { background:#D35460!important; color:#fff!important; }
+    .badge-complete { background:rgba(15,165,138,0.12)!important; color:#16A34A!important; border:1px solid rgba(15,165,138,0.25)!important; }
     .pct-complete { animation:pulse-g 1.5s ease-in-out infinite; }
     @keyframes pulse-g { 0%,100%{opacity:1}50%{opacity:.5} }
-    @keyframes flashRow { 0%{background:rgba(239,68,68,.28)} 100%{background:transparent} }
+    @keyframes flashRow { 0%{background:rgba(211,84,96,.28)} 100%{background:transparent} }
     .row-new { animation:flashRow 3s ease-out; }
     .alarm-badge { display:inline-block; min-width:18px; padding:1px 6px; margin-left:6px; border-radius:10px; background:var(--red); color:#fff; font-size:10px; font-weight:700; text-align:center; }
-  *{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#111827;padding:20px}
-  .hdr{display:flex;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid #F97316}
-  .logo{font-size:22px;font-weight:800;color:#F97316}.logo span{color:#111827}
-  .meta{text-align:right;font-size:10px;color:#6B7280;line-height:1.7}
+  *{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#102D50;padding:20px}
+  .hdr{display:flex;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid #1689D4}
+  .logo{font-size:22px;font-weight:800;color:#1689D4}.logo span{color:#102D50}
+  .meta{text-align:right;font-size:10px;color:#64748B;line-height:1.7}
   .summary{display:flex;gap:10px;margin-bottom:16px}
-  .sc{flex:1;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:8px 12px;text-align:center}
-  .sc .v{font-size:18px;font-weight:800;color:#F97316}.sc .l{font-size:10px;color:#9A3412;margin-top:2px}
-  table{width:100%;border-collapse:collapse}thead{background:#F97316;color:#fff}
+  .sc{flex:1;background:#F0F7FC;border:1px solid #BFDDF2;border-radius:8px;padding:8px 12px;text-align:center}
+  .sc .v{font-size:18px;font-weight:800;color:#1689D4}.sc .l{font-size:10px;color:#102D50;margin-top:2px}
+  table{width:100%;border-collapse:collapse}thead{background:#1689D4;color:#fff}
   th{padding:6px 5px;text-align:left;white-space:nowrap;font-size:10px}
   td{padding:5px 5px;border-bottom:1px solid #F3F4F6;font-size:10px}
   .footer{margin-top:14px;text-align:center;font-size:9px;color:#9CA3AF;border-top:1px solid #E5E7EB;padding-top:8px}
@@ -655,7 +655,7 @@ tbody td .name { color: var(--text); font-weight: 500; }
     .recent-head { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
     .live-badge {
       display:none; align-items:center; gap:6px;
-      background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3);
+      background:rgba(15,165,138,0.12); border:1px solid rgba(15,165,138,0.3);
       color:var(--green); padding:4px 10px; border-radius:20px;
       font-size:11px; font-weight:600;
     }
@@ -675,10 +675,10 @@ tbody td .name { color: var(--text); font-weight: 500; }
       cursor: pointer;
     }
     .scan-zone.listening { border-color: var(--orange); background: var(--orange-dim); animation: scanPulse 1.5s ease-in-out infinite; }
-    .scan-zone.got-uid   { border-color: var(--green); background: rgba(34,197,94,0.08); animation: none; }
+    .scan-zone.got-uid   { border-color: var(--green); background: rgba(15,165,138,0.08); animation: none; }
     @keyframes scanPulse {
-      0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.3) }
-      50%     { box-shadow: 0 0 0 12px rgba(249,115,22,0) }
+      0%,100% { box-shadow: 0 0 0 0 rgba(22,137,212,0.3) }
+      50%     { box-shadow: 0 0 0 12px rgba(22,137,212,0) }
     }
     .scan-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
     .scan-sub   { font-size: 13px; color: var(--text3); }
@@ -696,9 +696,9 @@ tbody td .name { color: var(--text); font-weight: 500; }
       margin-top: 12px;
     }
     .mqtt-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 20px; }
-    .mqtt-status.connected    { background: rgba(34,197,94,0.12); color: var(--green); }
-    .mqtt-status.disconnected { background: rgba(239,68,68,0.12); color: var(--red); }
-    .mqtt-status.connecting   { background: rgba(249,115,22,0.12); color: var(--orange); }
+    .mqtt-status.connected    { background: rgba(15,165,138,0.12); color: var(--green); }
+    .mqtt-status.disconnected { background: rgba(211,84,96,0.12); color: var(--red); }
+    .mqtt-status.connecting   { background: rgba(22,137,212,0.12); color: var(--orange); }
     .mqtt-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
     /* ── [v10] Register-mode banner ── */
@@ -706,7 +706,7 @@ tbody td .name { color: var(--text); font-weight: 500; }
       display: none;
       align-items: center;
       gap: 10px;
-      background: rgba(249,115,22,0.12);
+      background: rgba(22,137,212,0.12);
       border: 1px solid var(--orange);
       border-radius: 10px;
       padding: 12px 16px;
@@ -828,7 +828,7 @@ tbody td .name { color: var(--text); font-weight: 500; }
       background:linear-gradient(135deg,var(--orange),var(--orange-dark));
       border-radius:12px; display:flex; align-items:center; justify-content:center;
       font-family:'Syne',sans-serif; font-weight:800; font-size:20px; color:white;
-      box-shadow:0 4px 16px rgba(249,115,22,0.4);
+      box-shadow:0 4px 16px rgba(22,137,212,0.4);
     }
     .login-logo .brand h1 { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; }
     .login-logo .brand p  { font-size:12px; color:var(--text3); }
@@ -848,7 +848,7 @@ tbody td .name { color: var(--text); font-weight: 500; }
     .login-btn:active { transform:translateY(0); }
     .login-btn:disabled { background:var(--text3); cursor:not-allowed; transform:none; }
     .err-msg {
-      background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3);
+      background:rgba(211,84,96,0.1); border:1px solid rgba(211,84,96,0.3);
       border-radius:8px; padding:10px 14px; font-size:13px; color:var(--red);
       margin-bottom:16px; display:none;
     }
@@ -874,14 +874,95 @@ tbody td .name { color: var(--text); font-weight: 500; }
 .an-fit .an-box{flex:1;height:auto;min-height:0}
 .an-fit #machineBarList{overflow:auto}
 }
+</style><style>/* Design system Mahabarata */
+.sidebar{--text:#fff;--text2:#C3D4EA;--text3:#8FA9C9;--bg3:rgba(255,255,255,.08);--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.2);--orange:#5BC0F2;--orange-dim:rgba(22,137,212,.28);background:#102D50!important;color:#fff}
+.logo{background:none!important;box-shadow:none!important;padding:0!important}
+.nav-soon{opacity:.45;cursor:default}.nav-soon small{font-size:9px;color:#D6A84B}
+.topbar{border-bottom:2px solid #D6A84B!important}
+.topbar h1{color:#102D50}[data-bs-theme=dark] .topbar h1{color:#F0F7FC}
+.stat-card,.machine-card{border-radius:12px;border:1px solid #E2E8F0;box-shadow:0 1px 3px rgba(16,45,80,.06)}
+
+/* Login bergerak */
+.lg-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 40%,#fff,#E4F1FA 75%)}
+.lg-bg svg{position:absolute;color:#102D50;opacity:.09;animation:spin 40s linear infinite}
+.lg-bg .g1{width:420px;left:-120px;bottom:-120px}.lg-bg .g2{width:300px;right:-70px;top:-70px;color:#1689D4;opacity:.14;animation-direction:reverse}
+.lg-bg i{position:absolute;bottom:-12px;width:8px;height:8px;border-radius:50%;background:#16B6AD;opacity:0;animation:rise 12s linear infinite}
+.lg-bg i:nth-of-type(even){background:#D6A84B}
+.login-wrap{position:relative;animation:in .6s ease both}
+.login-logo .logo svg{animation:float 4s ease-in-out infinite}
+.login-btn{background:#102D50!important;transition:transform .2s,box-shadow .2s}.login-btn:hover{background:#1689D4!important;box-shadow:0 8px 20px rgba(22,137,212,.35)}
+/* Dashboard */
+.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:#102D50;color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:16px;border-bottom:4px solid #D6A84B;animation:in .5s ease both}
+.hero b{font-size:12px;letter-spacing:.5px;color:#D6A84B}.hero h3{font-size:19px;margin-top:4px}.hero h3 span{color:#5FD6CF}
+.belt{position:relative;width:220px;height:34px;overflow:hidden;border-bottom:4px dashed #52718F;animation:none}
+.belt i{position:absolute;bottom:4px;width:22px;height:22px;border-radius:5px;background:#16B6AD;animation:move 8s linear infinite;left:-30px}
+.belt i:nth-child(2){animation-delay:-2s;background:#1689D4}.belt i:nth-child(3){animation-delay:-4s;background:#D6A84B}.belt i:nth-child(4){animation-delay:-6s;background:#5FD6CF}
+.stat-chip{text-align:left!important;padding:14px 18px!important;border-radius:14px!important;border:1px solid #E2E8F0!important;border-left:4px solid #1689D4!important;background:#fff}
+.stat-chip .val{font-size:28px!important}
+.stat-chip:nth-child(2){border-left-color:#0FA58A!important}.stat-chip:nth-child(3){border-left-color:#D6952F!important}.stat-chip:nth-child(4){border-left-color:#52718F!important}
+.machine-card{border-radius:16px!important;transition:transform .2s,box-shadow .2s;background:linear-gradient(180deg,#fff 65%,#EEF7FC)}
+.machine-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(16,45,80,.14)!important}
+.machine-card .status-bar{width:100%!important;height:5px!important;top:0!important;left:0!important;bottom:auto!important}
+.nav-item{border-radius:10px;transition:background .2s,transform .2s}.nav-item:hover{transform:translateX(3px)}
+.nav-item.active{background:#1689D4!important;color:#fff!important}.nav-item.active::before{background:#D6A84B!important}
+.nav-section{color:#D6A84B!important}
+.topbar{border-bottom:1px solid #E2E8F0!important}
+
+/* Gaya panel ala Jobie */
+.sidebar{border:0!important}.sidebar-nav{padding-right:0!important;padding-left:12px!important}
+.nav-item{margin-right:0!important;border-radius:28px 0 0 28px!important;position:relative;padding-block:13px!important}
+.nav-item:hover{transform:none}
+.nav-item.active{background:#F0F7FC!important;color:#102D50!important;font-weight:700}
+.nav-item.active::before,.nav-item.active::after{content:""!important;display:block;position:absolute;right:0;left:auto!important;width:20px!important;height:20px!important;background:transparent!important;border-radius:0}
+.nav-item.active::before{top:-20px!important;border-bottom-right-radius:20px;box-shadow:8px 8px 0 8px #F0F7FC}
+.nav-item.active::after{bottom:-20px;top:auto!important;border-top-right-radius:20px;box-shadow:8px -8px 0 8px #F0F7FC}
+.topbar{background:transparent!important;border:0!important}.topbar::after{display:none}
+.stats-row{gap:18px!important}
+.machine-card{border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 24px rgba(16,45,80,.08)}
+.ringrow{display:flex;align-items:center;gap:14px;margin:14px 0 4px;font-size:12px;color:var(--text3)}.ringrow b{display:block;font-size:16px}
+.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;color:#102D50}
+
+/* Skala awal desktop: tampil seperti zoom-out pada zoom browser 100% */
+:root{--z:1}
+@media(min-width:900px){:root{--z:.8}}
+@media(min-width:1200px){:root{--z:.7}}
+body{zoom:var(--z)}
+body,.main{min-height:calc(100vh / var(--z))}
+.sidebar{min-height:0!important}
+.en-fit iframe{height:calc(100vh / var(--z) - 48px)!important}
+#loginView .login-wrap{margin-inline:auto}
+/* HP */
+@media(max-width:768px){
+ .sidebar{top:auto!important;right:0;width:100%!important;height:62px;flex-direction:row!important;padding-bottom:env(safe-area-inset-bottom)}
+ .sidebar-brand,.nav-section,.nav-label,.nav-soon,.sidebar-footer .user-avatar,.sidebar-footer .user-info,.sidebar-toggle{display:none!important}
+ .sidebar-nav{display:flex!important;flex-direction:row!important;flex:1;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;padding:6px!important;gap:4px}
+ .nav-item{flex:0 0 48px;justify-content:center;border-radius:12px!important;margin:0!important;padding:13px!important}
+ .nav-item.active{background:#1689D4!important;color:#fff!important}.nav-item.active::before,.nav-item.active::after{display:none!important}
+ .sidebar-footer{display:flex;align-items:center;padding:6px!important;border:0!important}.user-chip{padding:8px!important}
+ .main{margin-left:0!important;width:100%!important;min-width:0;padding-bottom:70px}
+ .topbar{padding-inline:14px!important}.page-content{padding:12px!important}
+ .stats-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .machine-grid{grid-template-columns:1fr!important}
+ .main table{display:block;overflow-x:auto;white-space:nowrap}
+ .main [style*="grid-template-columns"],.main [class*="grid"]:not(.machine-grid):not(.stats-row){grid-template-columns:minmax(0,1fr)!important}
+ .en-fit{padding-bottom:62px}.en-fit iframe{height:calc(100vh - 110px)!important;height:calc(100dvh - 110px)!important}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{10%{opacity:.6}100%{transform:translateY(-100vh);opacity:0}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes move{to{transform:translateX(280px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <div id="loginView" style="display:none">
+<div class="lg-bg" aria-hidden="true"><svg class="g1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="15 14.85"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg class="g2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="15 14.85"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="3"/></svg><i style="left:8%;animation-delay:-1s"></i><i style="left:19%;animation-delay:-7s"></i><i style="left:31%;animation-delay:-3s"></i><i style="left:68%;animation-delay:-9s"></i><i style="left:79%;animation-delay:-4s"></i><i style="left:91%;animation-delay:-11s"></i></div>
 <div class="login-wrap">
   <div class="login-logo">
-    <div class="logo">F</div>
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><g fill="#1689D4"><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(0 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(45 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(90 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(135 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(180 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(225 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(270 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="25" fill="#102D50" stroke="#1689D4" stroke-width="3"/><path d="M32 9C35 18 48 26 46 39C45 44 40 45 32 45C24 45 19 44 18 39C16 26 29 18 32 9Z" fill="none" stroke="#D6A84B" stroke-width="2.5"/><path d="M32 39V20M32 33L25 27M32 29L39 23" stroke="#16B6AD" stroke-width="2" fill="none"/><g fill="#16B6AD"><circle cx="32" cy="19" r="2.5"/><circle cx="25" cy="27" r="2.5"/><circle cx="39" cy="23" r="2.5"/></g><path d="M22 51V44l7 4v-4l7 4v-6h6v9Z" fill="#fff"/></svg></div>
     <div class="brand">
-      <h1>Fuboru Counter</h1>
+      <h1>FUBORU MAHABARATA</h1>
       <p>Production Monitoring System</p>
     </div>
   </div>
@@ -953,17 +1034,17 @@ body{background:var(--bs-tertiary-bg)}
 .tbl tfoot td{position:sticky;bottom:0;z-index:2;background:color-mix(in srgb,var(--tc) 22%,var(--bs-body-bg))!important;border-top:2px solid var(--tc);border-bottom:0}
 </style>
 <style>
-:root,[data-bs-theme=light]{--bs-body-font-family:'Inter', sans-serif;--bs-body-bg:#F4F4F5;--bs-body-color:#111827;--bs-secondary-color:#6B7280;--bs-border-color:rgba(0,0,0,.07);--bs-primary:#F97316;--bs-primary-rgb:249,115,22;--bs-tertiary-bg:#F8F8F9}
+:root,[data-bs-theme=light]{--bs-body-font-family:'Inter', sans-serif;--bs-body-bg:#F0F7FC;--bs-body-color:#102D50;--bs-secondary-color:#64748B;--bs-border-color:rgba(0,0,0,.07);--bs-primary:#1689D4;--bs-primary-rgb:22,137,212;--bs-tertiary-bg:#F8F8F9}
 .card{--bs-card-border-radius:12px;--bs-card-inner-border-radius:11px;--bs-card-bg:#fff;--bs-card-border-color:rgba(0,0,0,.07);box-shadow:none}
-.nav-pills{--bs-nav-pills-link-active-bg:#F97316;--bs-nav-link-color:#6B7280;--bs-nav-link-hover-color:#EA580C}
-.btn-primary{--bs-btn-bg:#F97316;--bs-btn-border-color:#F97316;--bs-btn-hover-bg:#EA580C;--bs-btn-hover-border-color:#EA580C}
-.btn-outline-primary{--bs-btn-color:#EA580C;--bs-btn-border-color:#F97316;--bs-btn-hover-bg:#F97316;--bs-btn-hover-border-color:#F97316}
-.text-primary{color:#EA580C!important}.pl{background:linear-gradient(135deg,#EA580C,#F97316)}
-.mk{background:linear-gradient(135deg,#16a34a,#22C55E)}.ms{background:linear-gradient(135deg,#2563eb,#3B82F6)}
+.nav-pills{--bs-nav-pills-link-active-bg:#1689D4;--bs-nav-link-color:#64748B;--bs-nav-link-hover-color:#1272B3}
+.btn-primary{--bs-btn-bg:#1689D4;--bs-btn-border-color:#1689D4;--bs-btn-hover-bg:#1272B3;--bs-btn-hover-border-color:#1272B3}
+.btn-outline-primary{--bs-btn-color:#1272B3;--bs-btn-border-color:#1689D4;--bs-btn-hover-bg:#1689D4;--bs-btn-hover-border-color:#1689D4}
+.text-primary{color:#1272B3!important}.pl{background:linear-gradient(135deg,#1272B3,#1689D4)}
+.mk{background:linear-gradient(135deg,#16a34a,#0FA58A)}.ms{background:linear-gradient(135deg,#2563eb,#1689D4)}
 #theme,.navbar-brand{display:none!important}
 #mainNav{order:0!important;width:auto!important;gap:8px}
-#mainNav .nav-link{background:none!important;border-radius:0;border-bottom:2px solid transparent;color:#6B7280;padding:8px 14px}
-#mainNav .nav-link.active{color:#EA580C;border-bottom-color:#F97316}.navbar{box-shadow:none!important;background:transparent!important;position:static!important}
+#mainNav .nav-link{background:none!important;border-radius:0;border-bottom:2px solid transparent;color:#64748B;padding:8px 14px}
+#mainNav .nav-link.active{color:#1272B3;border-bottom-color:#1689D4}.navbar{box-shadow:none!important;background:transparent!important;position:static!important}
 </style><style>
 @media(min-width:992px) and (min-height:470px){
 body{height:100vh;display:flex;flex-direction:column;font-size:13px}
@@ -996,7 +1077,30 @@ section[data-view]{margin-top:0!important}
 [data-view=bill] .chart-wrap{height:calc(100vh - 290px)!important;min-height:180px}
 [data-view=bill] .table-responsive{max-height:calc(100vh - 150px)!important}
 }
-</style><style>.m-name{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}</style></head>
+</style><style>.m-name{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}</style><style>/* tema energi */
+body{background:#F0F7FC!important}
+.card{border:1px solid #E2E8F0!important;border-radius:16px!important;box-shadow:0 2px 10px rgba(16,45,80,.06)!important}
+.nav-pills .nav-link.active,html body #mainNav .nav-link.active{background:#DCEEF9!important;color:#102D50!important;font-weight:700;border-bottom:3px solid #1689D4!important;border-radius:10px 10px 0 0;padding-inline:14px}
+.machine-card .machine-head{border-bottom:4px solid #D6A84B}
+.table thead th{background:#102D50!important;color:#fff!important}
+
+.pie,[data-view=home] .pie{width:136px!important;height:136px!important;min-width:136px!important;border:0!important;position:relative}
+.pie::after{content:attr(data-total) "\A kWh";white-space:pre;position:absolute;inset:22px;border-radius:50%;background:var(--bs-body-bg,#fff);display:grid;place-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.25;color:#102D50}
+.pdonut{width:132px;height:132px;border-radius:50%;margin:6px auto;display:grid;place-items:center}
+.pdonut>div{width:102px;height:102px;border-radius:50%;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#102D50}
+.machine-card .pdonut .power-val{font-size:1.35rem!important}
+.machine-card{border:0!important;border-radius:22px!important;overflow:hidden}
+.machine-card .machine-head{border-bottom:0!important;border-radius:0!important;padding:10px 16px!important}
+
+@media(max-width:768px){
+ html,body{overflow-x:hidden;height:auto!important;overflow-y:auto!important}
+ .pie,[data-view=home] .pie{width:110px!important;height:110px!important;min-width:110px!important}
+ .pie::after{inset:18px;font-size:13px}
+ .table-responsive,.chart-wrap{max-width:100%}
+ [data-view] .chart-wrap{height:280px!important}
+ [data-view] .table-responsive{max-height:60vh!important;overflow:auto}
+}
+</style></head>
 <body>
 
 <nav class="navbar bg-body shadow-sm sticky-top mb-4">
@@ -1226,9 +1330,9 @@ const SUPABASE_KEY = "sb_publishable_98pTde5ircszXrXQztR2Gw_tATYt2JU";
 const _f=window.fetch.bind(window);window.fetch=async(u,o={})=>_f(u,{...o,headers:{...o.headers,Authorization:"Bearer "+await parent.sbToken()}});
 const TABLE = "energy_minute";
 const MACHINES = {
-  KEMAS: { name: "Mesin Kemas", cls: "mk", color: "#22C55E", dark: "#15803d" },
-  SYSCO: { name: "Mesin Sysco", cls: "ms", color: "#3B82F6", dark: "#1d4ed8" },
-  PLONG1: { name: "Mesin Plong 1", cls: "pl", color: "#F97316", dark: "#c2410c" }
+  KEMAS: { name: "Mesin Kemas", cls: "mk", color: "#0FA58A", dark: "#0B7A68" },
+  SYSCO: { name: "Mesin Sysco", cls: "ms", color: "#1689D4", dark: "#102D50" },
+  PLONG1: { name: "Mesin Plong 1", cls: "pl", color: "#D6952F", dark: "#A9701B" }
 };
 const REFRESH_MS = 5000;
 const STALE_SEC = 60;
@@ -1319,8 +1423,8 @@ function renderMachine(id, row, kwh) {
     </div>
     <div class="card-body">
       <div class="text-center border-bottom pb-3 mb-3">
-        <div class="text-body-secondary small mb-1">Power saat ini</div>
-        <div class="power-val">${row ? fmt(watt, 1) : "–"} <span class="fs-5 fw-normal text-body-secondary">watt</span></div>
+        <div class="pdonut" style="background:${(()=>{const r=+row?.watt_r||0,q=+row?.watt_s||0,t=r+q+(+row?.watt_t||0);return t>0?`conic-gradient(#D35460 ${r/t*100}%,#D6A84B 0 ${(r+q)/t*100}%,#102D50 0)`:"#E2E8F0"})()}"><div><div class="power-val">${row ? fmt(watt, 1) : "–"}</div><small>watt</small></div></div>
+        <div class="text-body-secondary small mt-1">Sebaran daya fasa <span style="color:#D35460">● R</span> <span style="color:#D6A84B">● S</span> <span style="color:#102D50">● T</span></div>
       </div>
       <div class="row g-3">${col("Tegangan", "v", "V", 1)}${col("Arus", "i", "A", 3)}</div>
     </div>
@@ -1347,6 +1451,7 @@ async function refresh() {
     let at = 0;
     $("total").textContent = fmt(t, 3) + " kWh";
     $("jml").textContent = on;
+    $("pie").dataset.total = fmt(t, 3);
     $("pie").style.background = t > 0 ? "conic-gradient(" + res.map(m => `${MACHINES[m.id].color} ${at}% ${at += m.kwh / t * 100}%`).join(",") + ")" : "#9994";
     $("share").innerHTML = res.map(m => `<div class="mb-1"><span class="dot" style="background:${MACHINES[m.id].color}"></span>${MACHINES[m.id].name}: <b>${t > 0 ? fmt(m.kwh / t * 100, 1) + "%" : "–"}</b> <span class="text-body-secondary small">(${fmt(m.kwh, 3)} kWh)</span></div>`).join("");
     $("alert").classList.add("d-none");
@@ -2306,7 +2411,7 @@ function showToast(msg, type = 'success') {
     document.body.appendChild(container);
   }
   const t = document.createElement('div');
-  const colors = { success:'#22C55E', error:'#EF4444', info:'#3B82F6', warning:'#EAB308' };
+  const colors = { success:'#0FA58A', error:'#D35460', info:'#1689D4', warning:'#D6952F' };
   t.style.cssText = `background:#1E1E1E;border:1px solid ${colors[type]||colors.success};border-radius:10px;
     padding:12px 18px;font-size:13px;color:#F1F5F9;box-shadow:0 8px 24px rgba(0,0,0,0.4);
     animation:slideIn 0.3s ease;max-width:320px;display:flex;align-items:center;gap:8px`;
@@ -2326,14 +2431,14 @@ function renderSidebar(activeId, userRole) {
   return `
   <aside class="sidebar" id="appSidebar">
     <div class="sidebar-brand">
-      <div class="logo">F</div>
-      <div class="brand-info"><h2>Fuboru Counter</h2><p>Production Monitor</p></div>
+      <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><g fill="#1689D4"><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(0 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(45 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(90 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(135 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(180 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(225 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(270 32 32)"/><rect x="29" y="1" width="6" height="9" rx="1" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="25" fill="#102D50" stroke="#1689D4" stroke-width="3"/><path d="M32 9C35 18 48 26 46 39C45 44 40 45 32 45C24 45 19 44 18 39C16 26 29 18 32 9Z" fill="none" stroke="#D6A84B" stroke-width="2.5"/><path d="M32 39V20M32 33L25 27M32 29L39 23" stroke="#16B6AD" stroke-width="2" fill="none"/><g fill="#16B6AD"><circle cx="32" cy="19" r="2.5"/><circle cx="25" cy="27" r="2.5"/><circle cx="39" cy="23" r="2.5"/></g><path d="M22 51V44l7 4v-4l7 4v-6h6v9Z" fill="#fff"/></svg></div>
+      <div class="brand-info"><h2>MAHABARATA</h2><p>FUBORU · Shop Floor</p></div>
     </div>
 
     <nav class="sidebar-nav">
       <a class="nav-item ${activeId==='index'?'active':''}" href="#/" data-label="Live Counter">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-        <span class="nav-label">Live Counter</span>
+        <span class="nav-label">SEMAR · Live Counter</span>
       </a>
       <a class="nav-item ${activeId==='analytics'?'active':''}" href="#/analytics" data-label="Analytics">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
@@ -2343,7 +2448,8 @@ function renderSidebar(activeId, userRole) {
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span class="nav-label">History Log</span>
       </a>
-      <div class="nav-section">Energi</div><a class="nav-item ${activeId==='energy'?'active':''}" href="#/energy" data-label="Energi"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span class="nav-label">Energi</span></a>
+      <div class="nav-section">Energi</div><a class="nav-item ${activeId==='energy'?'active':''}" href="#/energy" data-label="KRESNA · Energi"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span class="nav-label">KRESNA · Energi</span></a>
+      <div class="nav-section">Modul Lain</div><a class="nav-item" href="https://andon-dashboardsandy.vercel.app" target="_blank" rel="noopener" data-label="BIMA · Andon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span class="nav-label">BIMA · Andon</span></a><span class="nav-item nav-soon" data-label="PETRUK (segera)" title="Belum tersedia"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h2v12H4zM9 6h1v12H9zM13 6h3v12h-3zM19 6h1v12h-1z"/></svg><span class="nav-label">PETRUK <small>segera</small></span></span><span class="nav-item nav-soon" data-label="ARJUNA (segera)" title="Belum tersedia"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h4l2-2h6l2 2h4v12H3zM12 16a3 3 0 100-6 3 3 0 000 6z"/></svg><span class="nav-label">ARJUNA <small>segera</small></span></span>
       <div class="nav-section" style="${adminStyle}">Admin</div>
       <a class="nav-item ${activeId==='operators'?'active':''}" href="#/operators" data-label="Operator & RFID" style="${adminStyle}">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -2474,7 +2580,8 @@ function startClock() {
   }, 1000);
 }
 
-const STATUS_COLOR = { running:'#22C55E', idle:'#EAB308', stopped:'#EF4444', offline:'#475569' };
+setInterval(()=>{const e=document.getElementById('heroHi'),h=new Date().getHours();if(e)e.textContent='Selamat '+(h<11?'pagi':h<15?'siang':h<18?'sore':'malam')},1000);
+const STATUS_COLOR = { running:'#0FA58A', idle:'#D6952F', stopped:'#D35460', offline:'#475569' };
 
 // Dashboard hanya deteksi offline kalau last_seen > 15 detik (3x missed heartbeat)
 // Status running/idle sudah dikirim langsung dari ESP
@@ -2508,7 +2615,7 @@ function renderMachines(machines) {
     const count     = m.count  || 0;
     const target    = m.target || 0;
     const pct       = target > 0 ? Math.min(100, Math.round((count/target)*100)) : 0;
-    const fillColor = pct>=100 ? 'var(--green)' : pct>=60 ? 'var(--orange)' : 'var(--red)';
+    const fillColor = pct>=100 ? 'var(--green)' : pct>=60 ? 'var(--yellow)' : 'var(--red)';
     const statusLabel = { running:'Running', idle:'Idle', stopped:'Stop', offline:'Offline' };
 
     // last_pulse = waktu impuls terakhir masuk
@@ -2586,7 +2693,7 @@ PAGES['analytics']=async function(){ const {document,setInterval,onSnapshot}=sco
 
 const CHART_DEFAULTS = {
   color: { grid:'rgba(255,255,255,0.04)', tick:'#475569' },
-  orange: '#F97316', green:'#22C55E', red:'#EF4444', blue:'#3B82F6', yellow:'#EAB308'
+  orange: '#1689D4', green:'#0FA58A', red:'#D35460', blue:'#1689D4', yellow:'#D6952F'
 };
 let charts = {};
 const isDone = r => r.target > 0 && (r.count || 0) >= r.target;
@@ -2725,7 +2832,7 @@ function renderTrend(sessions, days) {
         label: 'Produksi (pcs)',
         data: values,
         backgroundColor: values.map(v =>
-          v === maxVal && maxVal > 0 ? CHART_DEFAULTS.orange : 'rgba(249,115,22,0.2)'
+          v === maxVal && maxVal > 0 ? CHART_DEFAULTS.orange : 'rgba(22,137,212,0.2)'
         ),
         borderColor: CHART_DEFAULTS.orange,
         borderWidth: 1,
@@ -2859,7 +2966,7 @@ function renderHourChart(sessions) {
         label: 'Jumlah Sesi',
         data: hourMap,
         backgroundColor: hourMap.map((_, i) =>
-          i === peakHour ? CHART_DEFAULTS.orange : 'rgba(249,115,22,0.2)'
+          i === peakHour ? CHART_DEFAULTS.orange : 'rgba(22,137,212,0.2)'
         ),
         borderRadius: 4,
       }]
@@ -3296,7 +3403,7 @@ function renderSessions(rows) {
       :r.status==='running'?`<span class="badge badge-blue">Running</span>`
       :r.status==='idle'?`<span class="badge badge-orange">Idle</span>`
       :`<span class="badge badge-gray">${r.status||'-'}</span>`;
-    const bg=complete?'background:rgba(34,197,94,0.04)':r.status==='running'?'background:rgba(59,130,246,0.03)':'';
+    const bg=complete?'background:rgba(15,165,138,0.04)':r.status==='running'?'background:rgba(59,130,246,0.03)':'';
     return `<tr style="${bg}">
       <td style="color:var(--text2);font-size:11px">${rows.length-i}</td>
       <td style="font-size:12px">${formatDateTime(r.started_at)}</td>
@@ -3407,7 +3514,7 @@ window.exportPDF = function() {
       const bg=isComp?'#F0FDF4':i%2===0?'#fff':'#F9FAFB';
       return `<tr style="background:${bg}">
         <td>${rows.length-i}</td><td>${formatDateTime(r.started_at)}</td>
-        <td style="font-weight:700;color:#F97316">${r.machine_code||'-'}</td>
+        <td style="font-weight:700;color:#1689D4">${r.machine_code||'-'}</td>
         <td>${r.operator_name||'-'}</td><td>${r.product_name||'-'}</td>
         <td style="font-weight:700">${cnt.toLocaleString()}</td>
         <td>${tgt>0?tgt.toLocaleString():'-'}</td>
@@ -3421,7 +3528,7 @@ window.exportPDF = function() {
     thead=`<tr><th>#</th><th>Waktu</th><th>Mesin</th><th>Operator</th><th>Produk Seharusnya</th><th>Kode Seharusnya</th><th>Barcode Terdeteksi</th><th>Produk Terdeteksi</th></tr>`;
     tbody=rows.map((r,i)=>`<tr style="background:${i%2===0?'#fff':'#F9FAFB'}">
         <td>${rows.length-i}</td><td>${formatDateTime(r.timestamp)}</td>
-        <td style="font-weight:700;color:#F97316">${escA(r.machine_code)}</td>
+        <td style="font-weight:700;color:#1689D4">${escA(r.machine_code)}</td>
         <td>${escA(r.operator_name)}</td><td>${escA(r.product_name)}</td><td>${escA(r.kode_barcode)}</td>
         <td style="font-weight:700;color:#DC2626">${escA(r.barcode_terdeteksi)}</td><td>${escA(r.produk_terdeteksi)}</td>
       </tr>`).join('');
@@ -3431,7 +3538,7 @@ window.exportPDF = function() {
       const bg=i%2===0?'#fff':'#F9FAFB';
       return `<tr style="background:${bg}">
         <td>${rows.length-i}</td><td>${formatDateTime(r.timestamp)}</td>
-        <td style="font-weight:700;color:#F97316">${r.machine_code||'-'}</td>
+        <td style="font-weight:700;color:#1689D4">${r.machine_code||'-'}</td>
         <td style="font-weight:700">${(parseInt(r.count)||0).toLocaleString()}</td>
         <td>${fmtDur(parseInt(r.elapsed_sec)||0)}</td>
         <td>${fmtDur(parseInt(r.downtime_sec)||0)}</td>
@@ -3442,21 +3549,21 @@ window.exportPDF = function() {
 
   const win=window.open('','_blank');
   win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"/>
-  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#111827;padding:20px}
-  .hdr{display:flex;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid #F97316}
-  .logo{font-size:22px;font-weight:800;color:#F97316}.logo span{color:#111827}
-  .meta{text-align:right;font-size:10px;color:#6B7280;line-height:1.7}
+  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#102D50;padding:20px}
+  .hdr{display:flex;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid #1689D4}
+  .logo{font-size:22px;font-weight:800;color:#1689D4}.logo span{color:#102D50}
+  .meta{text-align:right;font-size:10px;color:#64748B;line-height:1.7}
   .summary{display:flex;gap:10px;margin-bottom:16px}
-  .sc{flex:1;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:8px 12px;text-align:center}
-  .sc .v{font-size:18px;font-weight:800;color:#F97316}.sc .l{font-size:10px;color:#9A3412;margin-top:2px}
-  table{width:100%;border-collapse:collapse}thead{background:#F97316;color:#fff}
+  .sc{flex:1;background:#F0F7FC;border:1px solid #BFDDF2;border-radius:8px;padding:8px 12px;text-align:center}
+  .sc .v{font-size:18px;font-weight:800;color:#1689D4}.sc .l{font-size:10px;color:#102D50;margin-top:2px}
+  table{width:100%;border-collapse:collapse}thead{background:#1689D4;color:#fff}
   th{padding:6px 5px;text-align:left;white-space:nowrap;font-size:10px}
   td{padding:5px 5px;border-bottom:1px solid #F3F4F6;font-size:10px}
   .footer{margin-top:14px;text-align:center;font-size:9px;color:#9CA3AF;border-top:1px solid #E5E7EB;padding-top:8px}
   @media print{@page{size:A4 landscape;margin:12mm}}</style></head><body>
   <div class="hdr">
     <div><div class="logo">Fuboru <span>Counter</span></div>
-    <div style="font-size:11px;color:#6B7280;margin-top:3px">${activeTab==='session'?'Laporan Sesi Produksi':activeTab==='alarm'?'Laporan Alarm Barcode Salah':'Laporan Rekam Jejak Interval'}</div></div>
+    <div style="font-size:11px;color:#64748B;margin-top:3px">${activeTab==='session'?'Laporan Sesi Produksi':activeTab==='alarm'?'Laporan Alarm Barcode Salah':'Laporan Rekam Jejak Interval'}</div></div>
     <div class="meta"><div><b>Periode:</b> ${from||'-'} s/d ${to||'-'}</div><div><b>Mesin:</b> ${machine}</div><div><b>Dicetak:</b> ${new Date().toLocaleString('id-ID')}</div></div>
   </div>
   <div class="summary">
@@ -3531,7 +3638,7 @@ async function init() {
             <svg width="150" height="150" viewBox="0 0 150 150">
               <circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="11"/>
               <circle id="progressRing" cx="75" cy="75" r="62" fill="none"
-                stroke="#F97316" stroke-width="11" stroke-linecap="round"
+                stroke="#1689D4" stroke-width="11" stroke-linecap="round"
                 stroke-dasharray="389.6" stroke-dashoffset="389.6"
                 style="transition:stroke-dashoffset 0.8s ease,stroke 0.3s"/>
             </svg>
@@ -3635,7 +3742,7 @@ function resolveStatus(m) {
 // ── Header ──
 function renderHeader(m) {
   const status = resolveStatus(m);
-  const colors = { running:'#22C55E', idle:'#EAB308', stopped:'#EF4444', offline:'#475569' };
+  const colors = { running:'#0FA58A', idle:'#D6952F', stopped:'#D35460', offline:'#475569' };
   const color  = colors[status] || colors.offline;
 
   document.getElementById('machineHeader').style.borderLeftColor = color;
@@ -3695,7 +3802,7 @@ function renderRing(m) {
   const pct    = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
   const circ   = 2 * Math.PI * 62; // r=62
   const offset = circ - (pct / 100) * circ;
-  const color  = pct >= 100 ? '#22C55E' : pct >= 60 ? '#F97316' : '#EF4444';
+  const color  = pct >= 100 ? '#0FA58A' : pct >= 60 ? '#1689D4' : '#D35460';
 
   const ring = document.getElementById('progressRing');
   ring.style.strokeDashoffset = offset;
@@ -3787,8 +3894,8 @@ async function loadChartData() {
       datasets: [{
         label: 'Produksi (pcs)',
         data: values,
-        backgroundColor: values.map(v => v === maxVal && maxVal > 0 ? '#F97316' : 'rgba(249,115,22,0.2)'),
-        borderColor: '#F97316',
+        backgroundColor: values.map(v => v === maxVal && maxVal > 0 ? '#1689D4' : 'rgba(22,137,212,0.2)'),
+        borderColor: '#1689D4',
         borderWidth: 1,
         borderRadius: 6,
       }]
@@ -4259,7 +4366,7 @@ async function loadProducts() {
       : '<span style="color:var(--text3);font-size:12px">-</span>';
     // Target 0 = habis/selesai
     const targetDisplay = p.target === 0
-      ? '<span style="color:#6b7280;font-size:12px">Habis / selesai</span>'
+      ? '<span style="color:#64748B;font-size:12px">Habis / selesai</span>'
       : `<span style="font-family:\'Syne\',sans-serif;font-weight:700;color:var(--orange)">${p.target}</span> pcs
          ${p.layers > 1 ? `<span style="font-size:11px;color:var(--text3)"> × ${p.layers} layer</span>` : ''}`;
 
@@ -4642,7 +4749,7 @@ async function route(){
   const key=ROUTES[raw]||'index';
   runCleanups();
   pageBody.innerHTML=''; window.scrollTo(0,0);
-  document.title=TITLES[key]+' — Fuboru Counter';
+  document.title=TITLES[key]+' — FUBORU MAHABARATA';
   try{ await PAGES[key](); }catch(e){ console.error(e); showToast('Gagal memuat halaman: '+e.message,'error'); }
 }
 window.addEventListener('hashchange',route);
