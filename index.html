@@ -2522,7 +2522,7 @@ function renderMachines(machines) {
     }
 
     return `
-    <div class="machine-card" onclick="window.location.href='#/machine?code=${m.machine_code||m.id}'">
+    <div class="machine-card" onclick="window.location.href='${(m.machine_code||m.id)==='SYSCO'?'https://fuboru-sysco.vercel.app/':'#/machine?code='+(m.machine_code||m.id)}'">
       <div class="status-bar" style="background:${color}"></div>
       <div class="machine-card-header">
         <div>
