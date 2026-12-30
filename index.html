@@ -2492,7 +2492,11 @@ function resolveStatus(m) {
   return m.status || 'offline';
 }
 
+window.SYrender=()=>{try{renderMachines(window._lastMachines);updateStats(window._lastMachines)}catch(e){}};
+const sy=a=>a.map(m=>(m.machine_code||m.id)==='SYSCO'&&window.SY?{...m,...window.SY}:m);
+
 function renderMachines(machines) {
+  machines = sy(machines);
   const grid = document.getElementById('machineGrid');
   if (!machines.length) {
     grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><p>Belum ada mesin terdaftar</p></div>`;
@@ -2542,7 +2546,7 @@ function renderMachines(machines) {
       <div style="margin-bottom:8px">
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:5px">
           <span>Progress</span>
-          <span style="color:${fillColor};font-weight:600">${pct}% · sisa ${(target-count).toLocaleString()}</span>
+          <span style="color:${fillColor};font-weight:600">${pct}% · sisa ${Math.max(0,target-count).toLocaleString()}</span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width:${pct}%;background:${fillColor}"></div>
@@ -2550,13 +2554,14 @@ function renderMachines(machines) {
       </div>` : ''}
 
       <div style="font-size:11px;color:var(--text3);margin-top:8px">
-        Impuls terakhir: <span>${lastPulseText}</span>
+        Impuls terakhir: <span>${lastPulseText}</span>${m.efficiency_pct!=null?` · Efisiensi <b>${m.efficiency_pct}%</b>`:''}
       </div>
     </div>`;
   }).join('');
 }
 
 function updateStats(machines) {
+  machines = sy(machines);
   const resolved = machines.map(m => resolveStatus(m));
   document.getElementById('statTotal').textContent   = machines.length;
   document.getElementById('statRunning').textContent = resolved.filter(s=>s==='running').length;
@@ -4669,6 +4674,72 @@ window.doLogin=async function(){
 };
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&loginView.style.display==='flex') window.doLogin(); });
 
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+// Jembatan SYSCO -> kartu Live Counter (hanya membaca; rumus mengikuti website SYSCO)
+(()=>{
+const U='https://lwbzvvpnxippwdzwazte.supabase.co/rest/v1/',K='sb_publishable_RrDJZ3_Tyqv9-HYzY84skg_EEpORgVq';
+const q=async p=>{const r=await fetch(U+p,{headers:{apikey:K}});if(!r.ok)throw Error(r.status);return r.json()};
+const eq=v=>'eq.'+encodeURIComponent(v),ada=v=>v&&!['None','NULL','-'].includes(String(v).trim());
+let cyc=0,W=null,state='RUN',last=null,pulse=null,busy=false;
+if(window.mqtt){
+  const mc=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{reconnectPeriod:3000});
+  mc.on('connect',()=>mc.subscribe(['mesin/produksi/counter','mesin/produksi/waktu']));
+  mc.on('message',(t,m)=>{
+    const x=m.toString().trim();
+    if(t.endsWith('counter')){const v=parseFloat(x);if(!isNaN(v))cyc=v;return}
+    const a=x.split(',');if(a[0]!=='T')return;
+    const n={rt:+a[1]||0,it:+a[2]||0,tp:+a[3]||0,m:(a[4]||'').trim(),at:Date.now()};
+    if(W&&W.m===n.m&&n.rt>W.rt)state=n.tp>W.tp?'TOOL':n.it>W.it?'IDLE':'RUN';
+    W=n;
+  });
+}
+async function tick(){
+  if(busy)return;busy=true;
+  try{
+    const today=new Date().toLocaleDateString('sv');
+    const [sm,ml,sa0]=await Promise.all([q('status_mesin?select=total_cycle&id=eq.1'),q('machine_log?select=status&order=timestamp.desc&limit=1'),q('sesi_aktif?select=*&id=eq.1')]);
+    const sa=sa0[0]||{},raw=String(sa.uid_kartu||''),uid=raw.replace(' [PAUSE]','').trim();
+    const li=!['','KOSONG','EMPTY','[]','""'].includes(uid),ops=uid.split('&').map(x=>x.replace(/["\[\]]/g,'').trim()).filter(Boolean);
+    let j=(await q('jadwal_produksi?select=*&tanggal_eksekusi='+eq(today)))[0];
+    let mat=sa.matris_kerja?String(sa.matris_kerja).trim():null,act=null,trs=[],dm=[],std=0,log=null;
+    if(j&&mat){
+      act=(await q(`matris_factor?select=*&id_jadwal=${eq(j.id_jadwal)}&id_matris=${eq(mat)}`))[0];
+      log=(await q(`log_every_15m?select=runtime,idle_time&id_jadwal=${eq(j.id_jadwal)}&id_matris=${eq(mat)}&order=tanggal.desc,jam_update.desc&limit=1`))[0];
+      const mm=(await q('master_matris?select=id_standard&id_matris='+eq(mat)))[0];
+      const r=mm?.id_standard?(await q('master_standard?select=*&id_standard='+eq(mm.id_standard)))[0]:null;
+      if(act)[trs,dm]=await Promise.all([q('detail_matris_transactional?select=*&id_matris_factor='+eq(act.id)),q('detail_matris?select=*&id_matris='+eq(mat))]);
+      if(r){
+        const sfx=(li&&ops.length>1)?'_2p':'_1p',g=k=>Math.trunc(+r['standard/'+k+sfx]||0);
+        const ws=ada(act?.start_time)?act.start_time:sa.updated_at;
+        const el=ws?Math.max(0,(Date.now()-new Date(String(ws).replace(' ','T').split('.')[0].split('+')[0]))/6e4):0;
+        const di=(new Date(today+'T00:00').getDay()+6)%7,max=di===4?390:di===5?330:420;
+        const k=el>=max?(di===4?'6.5jam':di===5?'5.5jam':'7jam'):([[30,'30min'],[60,'1jam'],[180,'3jam'],[330,'5.5jam'],[390,'6.5jam']].find(x=>el<=x[0])||[0,'7jam'])[1];
+        std=g(k);
+      }
+    }
+    const c=cyc||+sm[0]?.total_cycle||0,layer=+act?.jumlah_layer||1;
+    let good=0;
+    for(const p of dm){
+      const t=trs.find(t=>t.nama_item===p.nama_item);if(!t)continue;
+      const on=String(t.status_counting||'ON').toUpperCase()==='ON',qh=+t.Qty_hasil||0;
+      const gross=li&&on?qh+Math.trunc(Math.max(0,c-(+t.last_punch_reference||0))*(+p.qty_per_cetakan||1)*layer):qh;
+      good+=Math.max(0,gross-(+t.not_good||0));
+    }
+    const fresh=W&&Date.now()-W.at<10000&&W.m===mat,rt=fresh?W.rt:+log?.runtime||0,it=fresh?W.it:+log?.idle_time||0;
+    if(last!==null&&c!==last)pulse=new Date();last=c;
+    const on=String(ml[0]?.status||'OFF').trim().toUpperCase()==='ON';
+    const status=!on?'offline':raw.includes('[PAUSE]')?'stopped':fresh&&state!=='RUN'?'idle':'running';
+    window.SY={status,last_seen:status==='offline'?null:new Date(),last_pulse:pulse,count:good,target:std,
+      efficiency_pct:rt>0?Math.round(Math.max(0,Math.min(100,(1-it/rt)*100))):null,
+      operator_name:li?ops.join(' & '):null,product_name:mat,layers:1};
+  }catch(e){console.warn('SYSCO:',e.message);window.SY=null}
+  busy=false;
+  if(window.SYrender&&window._lastMachines)window.SYrender();
+}
+tick();setInterval(tick,3000);
+})();
 </script>
 </body>
 </html>
